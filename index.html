@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Tira y Afloja Digital: Computación Básica</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Notificación para orientar el dispositivo -->
+    <div id="orientation-warning">
+        <div class="warning-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+            <h2>Gira tu dispositivo</h2>
+            <p>Para jugar mejor, usa la tablet en modo horizontal.</p>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE INICIO -->
+    <section id="start-screen" class="screen active">
+        <div class="start-container">
+            <h1 class="glitch-text" data-text="TIRA Y AFLOJA DIGITAL">TIRA Y AFLOJA DIGITAL</h1>
+            <h2 class="subtitle">COMPUTACIÓN BÁSICA</h2>
+
+            <div class="setup-grid">
+                <!-- Equipo Azul -->
+                <div class="team-setup blue-setup">
+                    <h3>Equipo Azul</h3>
+                    <input type="text" id="blue-team-name" placeholder="Nombre Equipo Azul" value="Azul">
+                </div>
+                
+                <!-- Equipo Rojo -->
+                <div class="team-setup red-setup">
+                    <h3>Equipo Rojo</h3>
+                    <input type="text" id="red-team-name" placeholder="Nombre Equipo Rojo" value="Rojo">
+                </div>
+            </div>
+
+            <div class="options-grid">
+                <div class="option-group" style="grid-column: span 2;">
+                    <label for="subject">Materia</label>
+                    <select id="subject" style="border: 2px solid var(--accent); font-weight: bold;">
+                        <option value="computacion" selected>Computación Básica</option>
+                        <option value="historia">Historia</option>
+                        <option value="geografia">Geografía</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="difficulty">Dificultad</label>
+                    <select id="difficulty">
+                        <option value="facil">Fácil</option>
+                        <option value="medio" selected>Medio</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="category">Categoría</label>
+                    <select id="category">
+                        <option value="mixto" selected>Mixto</option>
+                        <option value="hardware">Hardware</option>
+                        <option value="software">Software</option>
+                        <option value="internet">Internet</option>
+                        <option value="seguridad">Seguridad Digital</option>
+                        <option value="office">Office Básico</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="questions-count">Preguntas</label>
+                    <select id="questions-count">
+                        <option value="10">10</option>
+                        <option value="20" selected>20</option>
+                        <option value="infinito">Infinito</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="game-mode">Modo</label>
+                    <select id="game-mode">
+                        <option value="simultaneous">Respuesta Simultánea</option>
+                        <option value="teacher">Modo Docente</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="btn-start" class="btn-primary pulse-anim">INICIAR BATALLA</button>
+        </div>
+    </section>
+
+    <!-- PANTALLA DE JUEGO -->
+    <section id="game-screen" class="screen">
+        <div id="particles-js"></div>
+        
+        <!-- Pregunta Top Center -->
+        <div class="question-container">
+            <h2 id="question-text">¿Preparados?</h2>
+        </div>
+
+        <div class="game-arena">
+            <!-- PANEL IZQUIERDO: EQUIPO AZUL -->
+            <div class="team-panel blue-panel">
+                <div class="team-header">
+                    <h3 id="blue-name-display">Azul</h3>
+                    <div class="stats">
+                        <div class="score"><span id="blue-score">0</span> pts</div>
+                        <div class="streak" id="blue-streak" style="opacity: 0">🔥 x3</div>
+                    </div>
+                </div>
+                <div class="options-grid-game" id="blue-options">
+                    <button class="option-btn" data-key="A" data-team="blue"><span class="key">A</span><span class="text">Opción A</span></button>
+                    <button class="option-btn" data-key="B" data-team="blue"><span class="key">B</span><span class="text">Opción B</span></button>
+                    <button class="option-btn" data-key="C" data-team="blue"><span class="key">C</span><span class="text">Opción C</span></button>
+                    <button class="option-btn" data-key="D" data-team="blue"><span class="key">D</span><span class="text">Opción D</span></button>
+                </div>
+            </div>
+
+            <!-- ZONA CENTRAL: TIRA Y AFLOJA -->
+            <div class="tug-zone">
+                <div class="center-line"></div>
+                <!-- Indicador de tensión -->
+                <div class="tension-meter">
+                    <div id="tension-fill"></div>
+                </div>
+                <!-- Cuerda y personajes -->
+                <div class="rope-container" id="rope-container">
+                    <div class="character char-blue"></div>
+                    <div class="rope"></div>
+                    <div class="character char-red"></div>
+                    <div class="knot"></div>
+                </div>
+            </div>
+
+            <!-- PANEL DERECHO: EQUIPO ROJO -->
+            <div class="team-panel red-panel">
+                <div class="team-header">
+                    <h3 id="red-name-display">Rojo</h3>
+                    <div class="stats">
+                        <div class="score"><span id="red-score">0</span> pts</div>
+                        <div class="streak" id="red-streak" style="opacity: 0">🔥 x3</div>
+                    </div>
+                </div>
+                <div class="options-grid-game" id="red-options">
+                    <button class="option-btn" data-key="A" data-team="red"><span class="key">A</span><span class="text">Opción A</span></button>
+                    <button class="option-btn" data-key="B" data-team="red"><span class="key">B</span><span class="text">Opción B</span></button>
+                    <button class="option-btn" data-key="C" data-team="red"><span class="key">C</span><span class="text">Opción C</span></button>
+                    <button class="option-btn" data-key="D" data-team="red"><span class="key">D</span><span class="text">Opción D</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones flotantes UI -->
+        <button id="btn-fullscreen" class="btn-floating tr" aria-label="Pantalla completa">⛶</button>
+        <button id="btn-teacher-toggle" class="btn-floating br hidden" aria-label="Modo Docente">⚙️</button>
+    </section>
+
+    <!-- PANTALLA DE VICTORIA -->
+    <section id="victory-screen" class="screen">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="victory-container">
+            <h1 id="victory-title" class="glitch-text">¡VICTORIA!</h1>
+            <h2 id="victory-team" class="winner-name">Equipo Azul</h2>
+            <p id="victory-stats" class="winner-stats">Dominó la batalla con 15 aciertos</p>
+            <button id="btn-restart" class="btn-primary">NUEVA PARTIDA</button>
+        </div>
+    </section>
+
+    <!-- MODO DOCENTE (Panel Flotante) -->
+    <div id="teacher-panel" class="hidden">
+        <div class="teacher-header">
+            <h3>Panel Docente</h3>
+            <button id="btn-close-teacher">✖</button>
+        </div>
+        <div class="teacher-controls">
+            <button id="btn-next-question" class="t-btn">Siguiente Pregunta</button>
+            <button id="btn-cancel-question" class="t-btn">Anular Pregunta</button>
+            <div class="manual-points">
+                <span>Dar Puntos:</span>
+                <button class="t-btn blue-point" id="btn-give-blue">+ Azul</button>
+                <button class="t-btn red-point" id="btn-give-red">+ Rojo</button>
+            </div>
+            <button id="btn-toggle-sound" class="t-btn">Silenciar Sonidos</button>
+            <button id="btn-force-restart" class="t-btn danger">Reiniciar Partida</button>
+        </div>
+    </div>
+
+    <!-- OVERLAY DEVTOOLS -->
+    <div id="devtools-overlay" class="hidden">
+        <div class="overlay-content">
+            <h2>⚠️ Modo Desarrollador Detectado</h2>
+            <p>Por favor, cierra las herramientas de desarrollador para jugar de manera justa.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="app-footer">
+        <div class="footer-content">
+            <p>Plataforma desarrollada por el Profr. Pedro Daniel</p>
+            <a href="mailto:rojascoronaonline@gmail.com" class="footer-link">rojascoronaonline@gmail.com</a>
+            <span class="copyright">© Profr. Pedro Daniel</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/protection.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/touch.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
