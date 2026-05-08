@@ -223,7 +223,7 @@ select {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 1rem;
+    padding: 0.5rem;
     z-index: 5;
     background: rgba(255,255,255,0.8);
     backdrop-filter: blur(10px);
@@ -241,8 +241,8 @@ select {
     border-radius: 12px;
     box-shadow: var(--shadow);
 }
-.blue-panel .team-header h3 { color: var(--blue-team); font-size: 2rem; }
-.red-panel .team-header h3 { color: var(--red-team); font-size: 2rem; }
+.blue-panel .team-header h3 { color: var(--blue-team); font-size: 1.5rem; }
+.red-panel .team-header h3 { color: var(--red-team); font-size: 1.5rem; }
 
 .stats { display: flex; flex-direction: column; align-items: flex-end; }
 .score { font-size: 1.5rem; font-weight: 900; font-family: var(--font-mono); }
@@ -259,7 +259,7 @@ select {
 .option-btn {
     border: none;
     border-radius: 15px;
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -284,7 +284,7 @@ select {
 .red-panel .option-btn:active, .red-panel .option-btn.pressed { background: var(--red-team); color: white; }
 
 .option-btn .key {
-    font-size: 2rem;
+    font-size: 1.4rem;
     opacity: 0.5;
     margin-bottom: 0.5rem;
     font-family: var(--font-mono);
@@ -305,7 +305,7 @@ select {
 
 /* Zona Central: Tira y Afloja */
 .tug-zone {
-    width: 250px;
+    width: 400px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -339,8 +339,8 @@ select {
 
 .rope-container {
     position: relative;
-    width: 300px;
-    height: 100px;
+    width: 380px;
+    height: 120px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -368,18 +368,18 @@ select {
 
 .character {
     position: absolute;
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
 }
 .char-blue {
-    left: -30px;
+    left: -20px;
     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="30" r="20" fill="%232563eb"/><rect x="35" y="50" width="30" height="40" fill="%232563eb" rx="5"/></svg>');
 }
 .char-red {
-    right: -30px;
+    right: -20px;
     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="30" r="20" fill="%23e11d48"/><rect x="35" y="50" width="30" height="40" fill="%23e11d48" rx="5"/></svg>');
 }
 
